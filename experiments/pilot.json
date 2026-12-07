@@ -1,0 +1,202 @@
+{
+  "protocol": {
+    "manifest_sha256": "c59528c4216e545ced48352cef476ac2a4be549657c9a9f6d00af4b99601d565",
+    "code_sha256": {
+      "benchmark": "eeb2a6ba80c22734f49b842620625d82bfa89568bd025fda13629077434f06b0",
+      "database": "e0ee407458031bb2ccd70bf45319d2076f53f347c3fecccfecf012e8804a1ae6",
+      "model": "4666bac0109abca122787e0a2c03b5ac45616207383a0e43f65258cb8cdf5db0",
+      "service": "7160661485dfebd11fa2dba1beca13d61059362580ace4eb1f37edd8083f1591"
+    },
+    "evaluator_sha256": "48ef0b8be0a918d87e2b4b6a22ea985223156d0ed337b837dad73801222e1c7b",
+    "split": "pilot",
+    "run_label": "Llama 3.1 8B Instruct Q4_0; llama.cpp b13051; Apple Metal; seed 42",
+    "requested_model": "llama3.1:8b",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "offline_timeout_seconds": 10.0,
+    "offline_row_limit": 10000
+  },
+  "planned": 4,
+  "completed": 4,
+  "summary": {
+    "single": {
+      "questions": 4,
+      "reference_scorable": 4,
+      "matches": 0,
+      "outcomes": {
+        "candidate_service_error": 1,
+        "mismatch": 3
+      },
+      "execution_successes": 3,
+      "calls": 4,
+      "prompt_tokens": 5291,
+      "completion_tokens": 281,
+      "fixes_vs_single": 0,
+      "regressions_vs_single": 0
+    },
+    "on_error": {
+      "questions": 4,
+      "reference_scorable": 4,
+      "matches": 1,
+      "outcomes": {
+        "match": 1,
+        "mismatch": 3
+      },
+      "execution_successes": 4,
+      "calls": 5,
+      "prompt_tokens": 6653,
+      "completion_tokens": 383,
+      "fixes_vs_single": 1,
+      "regressions_vs_single": 0
+    },
+    "always": {
+      "questions": 4,
+      "reference_scorable": 4,
+      "matches": 2,
+      "outcomes": {
+        "match": 2,
+        "mismatch": 2
+      },
+      "execution_successes": 4,
+      "calls": 8,
+      "prompt_tokens": 11265,
+      "completion_tokens": 543,
+      "fixes_vs_single": 2,
+      "regressions_vs_single": 0
+    }
+  },
+  "items": [
+    {
+      "db_id": "california_schools",
+      "question_id": 34,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1196,
+          "completion_tokens": 56,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1196,
+          "completion_tokens": 56,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2535,
+          "completion_tokens": 112,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "formula_1",
+      "question_id": 885,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1458,
+          "completion_tokens": 57,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1458,
+          "completion_tokens": 57,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 3104,
+          "completion_tokens": 95,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "california_schools",
+      "question_id": 50,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 1167,
+          "completion_tokens": 102,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2529,
+          "completion_tokens": 204,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2529,
+          "completion_tokens": 204,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "formula_1",
+      "question_id": 1000,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1470,
+          "completion_tokens": 66,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1470,
+          "completion_tokens": 66,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 3097,
+          "completion_tokens": 132,
+          "changed": false
+        }
+      }
+    }
+  ]
+}

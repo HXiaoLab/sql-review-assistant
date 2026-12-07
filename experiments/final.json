@@ -1,0 +1,3381 @@
+{
+  "protocol": {
+    "manifest_sha256": "c59528c4216e545ced48352cef476ac2a4be549657c9a9f6d00af4b99601d565",
+    "code_sha256": {
+      "benchmark": "eeb2a6ba80c22734f49b842620625d82bfa89568bd025fda13629077434f06b0",
+      "database": "e0ee407458031bb2ccd70bf45319d2076f53f347c3fecccfecf012e8804a1ae6",
+      "model": "4666bac0109abca122787e0a2c03b5ac45616207383a0e43f65258cb8cdf5db0",
+      "service": "7160661485dfebd11fa2dba1beca13d61059362580ace4eb1f37edd8083f1591"
+    },
+    "evaluator_sha256": "48ef0b8be0a918d87e2b4b6a22ea985223156d0ed337b837dad73801222e1c7b",
+    "split": "final",
+    "run_label": "Llama 3.1 8B Instruct Q4_0; llama.cpp b13051; Apple Metal; seed 42",
+    "requested_model": "llama3.1:8b",
+    "python": "3.14.6",
+    "sqlite": "3.53.3",
+    "offline_timeout_seconds": 10.0,
+    "offline_row_limit": 10000
+  },
+  "planned": 100,
+  "completed": 100,
+  "summary": {
+    "single": {
+      "questions": 100,
+      "reference_scorable": 98,
+      "matches": 25,
+      "outcomes": {
+        "candidate_row_limit": 1,
+        "candidate_service_error": 39,
+        "match": 25,
+        "mismatch": 33,
+        "reference_row_limit": 1,
+        "reference_timeout": 1
+      },
+      "execution_successes": 59,
+      "calls": 100,
+      "prompt_tokens": 98883,
+      "completion_tokens": 9039,
+      "fixes_vs_single": 0,
+      "regressions_vs_single": 0
+    },
+    "on_error": {
+      "questions": 100,
+      "reference_scorable": 98,
+      "matches": 30,
+      "outcomes": {
+        "candidate_row_limit": 1,
+        "candidate_service_error": 26,
+        "match": 30,
+        "mismatch": 41,
+        "reference_row_limit": 1,
+        "reference_timeout": 1
+      },
+      "execution_successes": 74,
+      "calls": 141,
+      "prompt_tokens": 155879,
+      "completion_tokens": 13577,
+      "fixes_vs_single": 5,
+      "regressions_vs_single": 0
+    },
+    "always": {
+      "questions": 100,
+      "reference_scorable": 98,
+      "matches": 32,
+      "outcomes": {
+        "candidate_service_error": 30,
+        "match": 32,
+        "mismatch": 36,
+        "reference_row_limit": 1,
+        "reference_timeout": 1
+      },
+      "execution_successes": 70,
+      "calls": 200,
+      "prompt_tokens": 216512,
+      "completion_tokens": 17176,
+      "fixes_vs_single": 9,
+      "regressions_vs_single": 2
+    }
+  },
+  "items": [
+    {
+      "db_id": "european_football_2",
+      "question_id": 1047,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 2382,
+          "completion_tokens": 82,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 4936,
+          "completion_tokens": 137,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 4936,
+          "completion_tokens": 137,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 318,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 428,
+          "completion_tokens": 45,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 428,
+          "completion_tokens": 45,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 989,
+          "completion_tokens": 90,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 370,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1236,
+          "completion_tokens": 77,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1236,
+          "completion_tokens": 77,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2643,
+          "completion_tokens": 117,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1523,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 372,
+          "completion_tokens": 40,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 372,
+          "completion_tokens": 40,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 871,
+          "completion_tokens": 101,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1261,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 821,
+          "completion_tokens": 63,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 821,
+          "completion_tokens": 63,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1793,
+          "completion_tokens": 109,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1394,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 703,
+          "completion_tokens": 46,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1543,
+          "completion_tokens": 75,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1543,
+          "completion_tokens": 75,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 730,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 678,
+          "completion_tokens": 150,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1617,
+          "completion_tokens": 292,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1617,
+          "completion_tokens": 292,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 116,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 920,
+          "completion_tokens": 157,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2089,
+          "completion_tokens": 314,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2089,
+          "completion_tokens": 314,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 606,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1170,
+          "completion_tokens": 41,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1170,
+          "completion_tokens": 41,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2476,
+          "completion_tokens": 82,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1147,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 2347,
+          "completion_tokens": 60,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 2347,
+          "completion_tokens": 60,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 4846,
+          "completion_tokens": 88,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 338,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 445,
+          "completion_tokens": 94,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 445,
+          "completion_tokens": 94,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1071,
+          "completion_tokens": 146,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 406,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "reference_row_limit",
+          "calls": 1,
+          "prompt_tokens": 1238,
+          "completion_tokens": 49,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "reference_row_limit",
+          "calls": 2,
+          "prompt_tokens": 2616,
+          "completion_tokens": 83,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "reference_row_limit",
+          "calls": 2,
+          "prompt_tokens": 2616,
+          "completion_tokens": 83,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1486,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 406,
+          "completion_tokens": 69,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 975,
+          "completion_tokens": 113,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 975,
+          "completion_tokens": 113,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1221,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 822,
+          "completion_tokens": 48,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1780,
+          "completion_tokens": 79,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1780,
+          "completion_tokens": 79,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1415,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 697,
+          "completion_tokens": 45,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 697,
+          "completion_tokens": 45,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1534,
+          "completion_tokens": 71,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 833,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 658,
+          "completion_tokens": 44,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 658,
+          "completion_tokens": 44,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1453,
+          "completion_tokens": 88,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 98,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 888,
+          "completion_tokens": 92,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 888,
+          "completion_tokens": 92,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1971,
+          "completion_tokens": 183,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 684,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1136,
+          "completion_tokens": 87,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1136,
+          "completion_tokens": 87,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2463,
+          "completion_tokens": 173,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1048,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 2343,
+          "completion_tokens": 73,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 4849,
+          "completion_tokens": 124,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 4849,
+          "completion_tokens": 124,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 285,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 560,
+          "completion_tokens": 99,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 560,
+          "completion_tokens": 99,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1312,
+          "completion_tokens": 198,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 464,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 1252,
+          "completion_tokens": 52,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2646,
+          "completion_tokens": 114,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2646,
+          "completion_tokens": 114,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1502,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 372,
+          "completion_tokens": 65,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 372,
+          "completion_tokens": 65,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 898,
+          "completion_tokens": 130,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1214,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 830,
+          "completion_tokens": 56,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 830,
+          "completion_tokens": 56,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1852,
+          "completion_tokens": 90,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1346,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 708,
+          "completion_tokens": 21,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 708,
+          "completion_tokens": 21,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1527,
+          "completion_tokens": 42,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 721,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 655,
+          "completion_tokens": 38,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 655,
+          "completion_tokens": 38,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1439,
+          "completion_tokens": 76,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 168,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 892,
+          "completion_tokens": 95,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 892,
+          "completion_tokens": 95,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1966,
+          "completion_tokens": 149,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 592,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1141,
+          "completion_tokens": 44,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1141,
+          "completion_tokens": 44,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2421,
+          "completion_tokens": 74,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1115,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 2417,
+          "completion_tokens": 110,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 5035,
+          "completion_tokens": 217,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 5035,
+          "completion_tokens": 217,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 250,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 447,
+          "completion_tokens": 60,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 447,
+          "completion_tokens": 60,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1046,
+          "completion_tokens": 101,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 488,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 1249,
+          "completion_tokens": 36,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2622,
+          "completion_tokens": 56,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2622,
+          "completion_tokens": 56,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1500,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 420,
+          "completion_tokens": 61,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 420,
+          "completion_tokens": 61,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1008,
+          "completion_tokens": 122,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1194,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 875,
+          "completion_tokens": 81,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1926,
+          "completion_tokens": 142,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1926,
+          "completion_tokens": 142,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1372,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 700,
+          "completion_tokens": 37,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1526,
+          "completion_tokens": 55,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1526,
+          "completion_tokens": 55,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 744,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 700,
+          "completion_tokens": 72,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1564,
+          "completion_tokens": 111,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1564,
+          "completion_tokens": 111,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 137,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 932,
+          "completion_tokens": 384,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2374,
+          "completion_tokens": 768,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2374,
+          "completion_tokens": 768,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 705,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1141,
+          "completion_tokens": 46,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1141,
+          "completion_tokens": 46,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2426,
+          "completion_tokens": 92,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1104,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 2390,
+          "completion_tokens": 73,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 4948,
+          "completion_tokens": 140,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 4948,
+          "completion_tokens": 140,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 287,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 478,
+          "completion_tokens": 81,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 478,
+          "completion_tokens": 81,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1126,
+          "completion_tokens": 179,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 404,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1253,
+          "completion_tokens": 45,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1253,
+          "completion_tokens": 45,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2657,
+          "completion_tokens": 91,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1492,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 394,
+          "completion_tokens": 124,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 394,
+          "completion_tokens": 124,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1011,
+          "completion_tokens": 175,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1232,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 865,
+          "completion_tokens": 87,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1909,
+          "completion_tokens": 151,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1909,
+          "completion_tokens": 151,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1323,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 729,
+          "completion_tokens": 76,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 729,
+          "completion_tokens": 76,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1631,
+          "completion_tokens": 143,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 746,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 652,
+          "completion_tokens": 41,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 652,
+          "completion_tokens": 41,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1446,
+          "completion_tokens": 82,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 158,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 918,
+          "completion_tokens": 331,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2274,
+          "completion_tokens": 666,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2274,
+          "completion_tokens": 666,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 706,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1132,
+          "completion_tokens": 42,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1132,
+          "completion_tokens": 42,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2550,
+          "completion_tokens": 85,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1059,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 2340,
+          "completion_tokens": 45,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 4810,
+          "completion_tokens": 82,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 4810,
+          "completion_tokens": 82,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 227,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 462,
+          "completion_tokens": 59,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 462,
+          "completion_tokens": 59,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1077,
+          "completion_tokens": 118,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 465,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 1268,
+          "completion_tokens": 73,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2701,
+          "completion_tokens": 131,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2701,
+          "completion_tokens": 131,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1503,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 373,
+          "completion_tokens": 42,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 373,
+          "completion_tokens": 42,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 874,
+          "completion_tokens": 83,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1152,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 865,
+          "completion_tokens": 122,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1951,
+          "completion_tokens": 151,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1951,
+          "completion_tokens": 151,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1397,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 730,
+          "completion_tokens": 82,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 730,
+          "completion_tokens": 82,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1640,
+          "completion_tokens": 137,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 743,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 726,
+          "completion_tokens": 99,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 726,
+          "completion_tokens": 99,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1666,
+          "completion_tokens": 172,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 187,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 939,
+          "completion_tokens": 302,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2287,
+          "completion_tokens": 662,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2287,
+          "completion_tokens": 662,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 627,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1129,
+          "completion_tokens": 28,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1129,
+          "completion_tokens": 28,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2376,
+          "completion_tokens": 56,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1128,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 2378,
+          "completion_tokens": 184,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 2378,
+          "completion_tokens": 184,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 5029,
+          "completion_tokens": 360,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 307,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 561,
+          "completion_tokens": 93,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 561,
+          "completion_tokens": 93,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1308,
+          "completion_tokens": 186,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 468,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 1265,
+          "completion_tokens": 53,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2674,
+          "completion_tokens": 88,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2674,
+          "completion_tokens": 88,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1488,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 375,
+          "completion_tokens": 77,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 375,
+          "completion_tokens": 77,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 935,
+          "completion_tokens": 152,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1311,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 830,
+          "completion_tokens": 67,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1821,
+          "completion_tokens": 132,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1821,
+          "completion_tokens": 132,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1444,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 721,
+          "completion_tokens": 60,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1592,
+          "completion_tokens": 82,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1592,
+          "completion_tokens": 82,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 788,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 698,
+          "completion_tokens": 90,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 698,
+          "completion_tokens": 90,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1580,
+          "completion_tokens": 157,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 92,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 934,
+          "completion_tokens": 203,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 934,
+          "completion_tokens": 203,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2184,
+          "completion_tokens": 405,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 556,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 1146,
+          "completion_tokens": 78,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2464,
+          "completion_tokens": 156,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2464,
+          "completion_tokens": 156,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1097,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 2361,
+          "completion_tokens": 54,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 4865,
+          "completion_tokens": 97,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 4865,
+          "completion_tokens": 97,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 277,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 441,
+          "completion_tokens": 64,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 441,
+          "completion_tokens": 64,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1038,
+          "completion_tokens": 127,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 390,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1244,
+          "completion_tokens": 46,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1244,
+          "completion_tokens": 46,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2622,
+          "completion_tokens": 70,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1476,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "candidate_row_limit",
+          "calls": 1,
+          "prompt_tokens": 435,
+          "completion_tokens": 129,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "candidate_row_limit",
+          "calls": 1,
+          "prompt_tokens": 435,
+          "completion_tokens": 129,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1121,
+          "completion_tokens": 149,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1170,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 817,
+          "completion_tokens": 81,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1806,
+          "completion_tokens": 110,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1806,
+          "completion_tokens": 110,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1359,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 742,
+          "completion_tokens": 96,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1674,
+          "completion_tokens": 203,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1674,
+          "completion_tokens": 203,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 740,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 670,
+          "completion_tokens": 76,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1507,
+          "completion_tokens": 152,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1507,
+          "completion_tokens": 152,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 164,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 918,
+          "completion_tokens": 384,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2352,
+          "completion_tokens": 768,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2352,
+          "completion_tokens": 768,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 631,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1129,
+          "completion_tokens": 38,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1129,
+          "completion_tokens": 38,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2386,
+          "completion_tokens": 76,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1107,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 2364,
+          "completion_tokens": 46,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 4863,
+          "completion_tokens": 139,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 4863,
+          "completion_tokens": 139,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 327,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 439,
+          "completion_tokens": 102,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 439,
+          "completion_tokens": 102,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1070,
+          "completion_tokens": 216,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 507,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1258,
+          "completion_tokens": 109,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1258,
+          "completion_tokens": 109,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2721,
+          "completion_tokens": 208,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1520,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 406,
+          "completion_tokens": 113,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 406,
+          "completion_tokens": 113,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1026,
+          "completion_tokens": 228,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1225,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 841,
+          "completion_tokens": 35,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1807,
+          "completion_tokens": 87,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1807,
+          "completion_tokens": 87,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1390,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 730,
+          "completion_tokens": 58,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1607,
+          "completion_tokens": 103,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1607,
+          "completion_tokens": 103,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 756,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 646,
+          "completion_tokens": 23,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 646,
+          "completion_tokens": 23,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1403,
+          "completion_tokens": 46,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 183,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 923,
+          "completion_tokens": 384,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2347,
+          "completion_tokens": 768,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2347,
+          "completion_tokens": 768,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 693,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "reference_timeout",
+          "calls": 1,
+          "prompt_tokens": 1143,
+          "completion_tokens": 67,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "reference_timeout",
+          "calls": 2,
+          "prompt_tokens": 2441,
+          "completion_tokens": 133,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "reference_timeout",
+          "calls": 2,
+          "prompt_tokens": 2441,
+          "completion_tokens": 133,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1140,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 2365,
+          "completion_tokens": 81,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 4906,
+          "completion_tokens": 198,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 4906,
+          "completion_tokens": 198,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 280,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 464,
+          "completion_tokens": 121,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1152,
+          "completion_tokens": 204,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1152,
+          "completion_tokens": 204,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 526,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1256,
+          "completion_tokens": 43,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1256,
+          "completion_tokens": 43,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2645,
+          "completion_tokens": 65,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1524,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 402,
+          "completion_tokens": 60,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 402,
+          "completion_tokens": 60,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 954,
+          "completion_tokens": 136,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1271,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 844,
+          "completion_tokens": 56,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1836,
+          "completion_tokens": 87,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 1836,
+          "completion_tokens": 87,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1347,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 700,
+          "completion_tokens": 50,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 700,
+          "completion_tokens": 50,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1539,
+          "completion_tokens": 100,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 755,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 660,
+          "completion_tokens": 76,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 660,
+          "completion_tokens": 76,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1500,
+          "completion_tokens": 179,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 111,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 923,
+          "completion_tokens": 384,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2341,
+          "completion_tokens": 768,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2341,
+          "completion_tokens": 768,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 541,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1138,
+          "completion_tokens": 64,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 1138,
+          "completion_tokens": 64,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 2432,
+          "completion_tokens": 127,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1117,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 2345,
+          "completion_tokens": 51,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 2345,
+          "completion_tokens": 51,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 4839,
+          "completion_tokens": 100,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 206,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 448,
+          "completion_tokens": 79,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 448,
+          "completion_tokens": 79,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1065,
+          "completion_tokens": 142,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 514,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1236,
+          "completion_tokens": 67,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1236,
+          "completion_tokens": 67,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2630,
+          "completion_tokens": 134,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1485,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 391,
+          "completion_tokens": 65,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 391,
+          "completion_tokens": 65,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 938,
+          "completion_tokens": 114,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1283,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 830,
+          "completion_tokens": 42,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 830,
+          "completion_tokens": 42,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1791,
+          "completion_tokens": 78,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1317,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 740,
+          "completion_tokens": 83,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 740,
+          "completion_tokens": 83,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 1656,
+          "completion_tokens": 151,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 836,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 661,
+          "completion_tokens": 38,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 1,
+          "prompt_tokens": 661,
+          "completion_tokens": 38,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "match",
+          "calls": 2,
+          "prompt_tokens": 1452,
+          "completion_tokens": 76,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "financial",
+      "question_id": 94,
+      "model": "llama3.1:8b",
+      "difficulty": "challenging",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 1,
+          "prompt_tokens": 926,
+          "completion_tokens": 211,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2158,
+          "completion_tokens": 471,
+          "changed": true
+        },
+        "always": {
+          "execution_ok": false,
+          "outcome": "candidate_service_error",
+          "calls": 2,
+          "prompt_tokens": 2158,
+          "completion_tokens": 471,
+          "changed": true
+        }
+      }
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 636,
+      "model": "llama3.1:8b",
+      "difficulty": "simple",
+      "ordered_reference": false,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1139,
+          "completion_tokens": 65,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 1139,
+          "completion_tokens": 65,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 2434,
+          "completion_tokens": 130,
+          "changed": false
+        }
+      }
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1026,
+      "model": "llama3.1:8b",
+      "difficulty": "moderate",
+      "ordered_reference": true,
+      "policies": {
+        "single": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 2376,
+          "completion_tokens": 122,
+          "changed": false
+        },
+        "on_error": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 1,
+          "prompt_tokens": 2376,
+          "completion_tokens": 122,
+          "changed": false
+        },
+        "always": {
+          "execution_ok": true,
+          "outcome": "mismatch",
+          "calls": 2,
+          "prompt_tokens": 4964,
+          "completion_tokens": 212,
+          "changed": true
+        }
+      }
+    }
+  ]
+}

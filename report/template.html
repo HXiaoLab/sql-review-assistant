@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>A Read-Only SQL Assistant with Budgeted Review</title>
+<style>
+@page{size:letter;margin:0}*{box-sizing:border-box}body{margin:0;font:11pt/1.45 Arial,Helvetica,sans-serif;color:#202f33;background:#e2e8e6}
+.page{position:relative;margin:12px auto;width:8.5in;height:11in;padding:.65in .73in .71in;background:white;break-after:page}.page:last-child{break-after:auto}
+@media print{body{background:white}.page{margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #87a99e;padding-bottom:8px;font-size:9pt;color:#395950}
+footer{position:absolute;bottom:.33in;left:.73in;right:.73in;border-top:1px solid #c4d3cd;padding-top:7px;display:flex;justify-content:space-between;font-size:8pt;color:#536762}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2{font:normal 35pt/1.04 Georgia,serif;letter-spacing:-.8pt;color:#163f36;margin:22px 0 12px}h2{font-size:26pt}h3{font:600 12pt/1.25 Arial,sans-serif;margin:17px 0 6px;color:#164e41}p+p{margin-top:8px}.lead{font-size:13.3pt;line-height:1.36;color:#334d46;margin-bottom:14px}
+.eyeline{font-size:9pt;color:#426c5b;letter-spacing:.6px;text-transform:uppercase}.hero{margin-top:27px}.hero h1{margin-top:8px}.band{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:19px 0}.tile{padding:13px 11px;background:#edf3ef;border-top:2px solid #427862}.tile b{display:block;font:normal 27pt/1.02 Georgia,serif;color:#154f3d;margin-bottom:5px}.tile span{font-size:9.4pt;color:#344e44}.case{padding:13px 17px;background:#eef4f0;border-left:3px solid #37745e;margin:12px 0}.case p+p{margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:10.3pt;margin:9px 0 6px}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid #d2ddd6}th{font-size:9pt;font-weight:650;color:#32584c;background:#edf3f0}th:nth-child(n+2),td:nth-child(n+2){text-align:right}.compact td,.compact th{padding:3px 7px}.metric td:not(:first-child){font-variant-numeric:tabular-nums}.small,figcaption{font-size:9.3pt;line-height:1.33;color:#4d615b}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.two h3{margin-top:12px}.ref{font-size:9.4pt;margin:7px 0}.ref a{overflow-wrap:anywhere}a{color:#155b46}code{font:9.5pt/1.35 Menlo,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff3f1;padding:11px 13px;font-size:9.5pt;line-height:1.35;margin:9px 0 11px}strong{font-weight:650}.tight h3{margin-top:12px}
+</style></head><body>
+<section class="page"><header><span>APAN 5560 · Generative AI</span><span>Final project report · Fall 2026</span></header>
+<div class="hero"><div class="eyeline">Applied text-to-SQL</div><h1>A Read-Only SQL Assistant<br>with Budgeted Review</h1></div>
+<p class="lead">When an analyst asks a question in plain English, is a second model call worth spending on its SQL?</p>
+<p>We built an assistant that turns a question into a read-only database query, executes it and shows the analyst both the SQL and the result. A reviewer can inspect the first query, its execution status and a small preview. We measured when that extra call helped, when it changed a correct answer, and how many calls each policy consumed.</p>
+<div class="band"><div class="tile"><b>{{single_matches}} / {{scorable}}</b><span>answers matched the reference after one generation</span></div><div class="tile"><b>{{on_error_matches}} / {{scorable}}</b><span>matched under the review-after-error policy</span></div><div class="tile"><b>{{always_matches}} / {{scorable}}</b><span>matched when every query received one review</span></div></div>
+<p>{{summary_cost}} {{summary_scope}}</p><p>{{policy_choice}}</p>
+<h3>A question an analyst can try</h3>
+<div class="case"><p>“How many loans are still open at each branch, including branches with zero open loans?”</p></div>
+<p>The bundled library has three branches. An inner join could quietly drop a branch with zero open loans. The model counted open loans and joined the count back to the full branch list. Both the draft and the reviewed SQL returned Riverside 2, Harbor 1 and Park 0. The browser recorded 2 calls and 672 total tokens. Here the reviewer changed the SQL and preserved its answer.</p>
+<p class="small" style="margin-top:11px">The library is an original synthetic demonstration. All benchmark measurements in this report come from a separate BIRD development sample.</p>
+<footer><span>SQL Review Assistant</span><span>1 / 5</span></footer></section>
+<section class="page"><header><span>APAN 5560 · Generative AI</span><span>System design</span></header><h2>From a question to a table</h2>
+<p class="lead">The application keeps the model’s work visible. A user can inspect the final query, the first draft, the returned rows and the cost of review.</p>
+<h3>Generation</h3><p>The FastAPI service accepts a database name, question, optional business definitions and review policy. It reads the registered database’s table definitions and sends them with the question to Llama 3.1 8B Instruct. The system prompt requests one SQLite query using only the supplied schema. For BIRD, the dataset’s own evidence field supplies the business definitions. The model uses pretrained weights throughout.</p>
+<h3>Execution</h3><p>The application opens the registered SQLite file in read-only mode and authorizes read operations. The service applies a three-second SQLite progress deadline and caps the displayed results at 25 rows. It also limits SQL length, column count and individual displayed values. Database names map to operator-provided paths. A failed query produces an error the reviewer can inspect.</p>
+<h3>Review policies</h3>
+<table><thead><tr><th>Policy</th><th>Trigger for the second call</th><th>Calls per question</th></tr></thead><tbody><tr><td>Generate once</td><td>None</td><td>1</td></tr><tr><td>Review after an error</td><td>The draft fails service execution</td><td>1 or 2</td></tr><tr><td>Review every query</td><td>Every generated draft</td><td>2</td></tr></tbody></table>
+<p>The review prompt includes the original question, evidence and schema, the draft SQL, execution status, column names and up to three preview rows. It asks the model to check joins, filters, sorting and requested columns. When review runs, its query becomes the final answer even if it performs worse.</p>
+<h3>How the experiment isolates the decision to review</h3><p>Each question starts with one shared generation. Policies that call for a review share the same second output. We charge each policy for the calls and tokens it would have used independently. The evaluator reads the reference query only after both model calls. This design holds the draft constant while varying the review rule.</p>
+<p class="small" style="margin-top:11px">Prior work uses self-correction in text-to-SQL systems (Pourreza &amp; Rafiei, 2023). This project measures the incremental value of a single review under three operational policies.</p>
+<footer><span>SQL Review Assistant</span><span>2 / 5</span></footer></section>
+<section class="page"><header><span>APAN 5560 · Generative AI</span><span>Evaluation and results</span></header><h2>What changed after review?</h2>
+<p>We froze 100 questions from nine BIRD development databases, with 12 from European football and 11 per remaining database. A seeded hash ranking selected questions within each database. Four pilot questions came from California schools and Formula 1. BIRD replaced the Spider dataset in the proposal so the evaluation could use versioned databases and each question’s supplied business context. Database identities, question IDs and input checksums are recorded in the manifest (Li et al., 2023).</p>
+<h3>Outcome and cost by policy</h3>
+<table class="metric"><thead><tr><th>Policy</th><th>Matches / {{scorable}}</th><th>Executed / 100</th><th>Calls</th><th>All tokens</th></tr></thead><tbody>{{policy_rows}}</tbody></table>
+<p class="small">“Executed” means the service returned a table preview. “Matches” requires full-result agreement with a scorable reference. Tokens include prompt and generated tokens across all 100 questions.</p>
+<h3>Paired changes relative to one generation</h3>
+<p>Review after errors repaired {{on_error_fixes}} answers and lost {{on_error_harms}} previously matching answers. Reviewing every query repaired {{always_fixes}} and lost {{always_harms}}. {{incremental}} The always-review policy spent {{excess_tokens}} more tokens than generation alone.</p>
+<h3>Matches by database</h3>
+<table class="compact metric"><thead><tr><th>Database</th><th>Scorable / sampled</th><th>Generate once</th><th>After error</th><th>Every query</th></tr></thead><tbody>{{database_rows}}</tbody></table>
+<p class="small">{{exclusions}} All 100 sampled questions contribute to the call and execution counts. The nine small database-level counts show variation and should be read descriptively.</p>
+<footer><span>SQL Review Assistant</span><span>3 / 5</span></footer></section>
+<section class="page tight"><header><span>APAN 5560 · Generative AI</span><span>Interpretation</span></header><h2>What an execution error can tell us</h2>
+<p class="lead">An error gives the reviewer a concrete place to look. A wrong answer can also arrive as a perfectly ordinary number.</p>
+<h3>A visible error &nbsp;·&nbsp; Student club, question 1394</h3>
+<p>The draft built a temporary result containing a major’s name, then tried to read a major ID from it. SQLite rejected the query. Both review policies gave the model that error. The revised query looked up the ID in the original major table and matched the reference result.</p>
+<h3>A silent error &nbsp;·&nbsp; Card games, question 370</h3>
+<p>The analyst wanted a count involving a language and a border style. The first query introduced an extra illustration-type filter. It executed and returned 0. The error-triggered policy accepted the number. Reviewing every query removed the extra condition and returned 29, matching the reference on this database.</p>
+<h3>{{third_title}}</h3><p>{{third_case}}</p>
+<h3>How agreement was scored</h3>
+<p>The evaluator ran candidate and reference queries on the same pinned database. It compared column count and position, row values and duplicates. An outer ORDER BY required equal row sequence. Otherwise row order could differ. Both outputs had to finish within ten seconds and at most 10,000 rows. Preview rows alone could never earn a match.</p>
+<h3>Would any second calls have helped as much?</h3>
+<p>{{equal_calls}} This expectation uses the observed changes from reviewing every draft. It provides a same-call-budget comparison on this sample. Different prompts consume different token counts.</p>
+<h3>What the results support</h3><p>Agreement on one database can reward different queries that happen to return the same result. Exact numeric equality and tied sort keys can also reject reasonable alternatives. Test suites over multiple database instances provide a stronger semantic check (Zhong et al., 2020). Here the small, database-balanced development sample, public benchmark and single quantized model limit generalization to new schemas, workloads and model families.</p>
+<footer><span>SQL Review Assistant</span><span>4 / 5</span></footer></section>
+<section class="page tight"><header><span>APAN 5560 · Generative AI</span><span>Deployment and reproducibility</span></header><h2>Run and inspect the assistant</h2>
+<p>The repository includes a Docker Compose stack, a browser interface, a self-contained library database, the API, the frozen benchmark manifest and question-level outcomes. Model weights download during the first launch and persist in a named volume.</p>
+<pre>git clone https://github.com/HXiaoLab/sql-review-assistant.git
+cd sql-review-assistant
+docker compose up --build</pre>
+<p>Open <code>http://localhost:8000</code> for the demo or <code>/docs</code> for the interactive API. Choose a review policy and run the library question. Expand the draft SQL to compare it with the reviewed SQL. A smoke test sends a real two-call request and checks that both executions count three branches.</p>
+<h3>Reproducing the experiment</h3>
+<p>The data guide links the pinned November 2025 BIRD annotations and June 2024 full development SQLite package. The runner checks input hashes and supports resuming partial runs. The measured model was Llama 3.1 8B Instruct Q4_0, served by llama.cpp b13051 on Apple Metal with an 8,192-token context, greedy decoding, seed 42 and a 384-token output cap. Docker serves the same quantization through Ollama. Hardware, prompt formatting and runtime versions can affect regenerated SQL and timeouts.</p>
+<h3>Practical next step</h3>
+<p>{{next_step}} A follow-up study could freeze a simple rule for reviewing executable queries with ambiguous filters or joins, then compare it with error-triggered review at equal call budgets on fresh databases.</p>
+<h3>References and project materials</h3>
+<p class="ref">Li, J., Hui, B., Qu, G., Yang, J., Li, B., Li, B., Wang, B., Qin, B., Cao, R., Geng, R., Huo, N., Zhou, X., Ma, C., Li, G., Chang, K. C.-C., Huang, F., Cheng, R., &amp; Li, Y. (2023). <i>Can LLM already serve as a database interface? A big bench for large-scale database grounded text-to-SQLs.</i> NeurIPS. <a href="https://arxiv.org/abs/2305.03111">Paper</a> · <a href="https://bird-bench.github.io/">BIRD data</a>.</p>
+<p class="ref">Pourreza, M., &amp; Rafiei, D. (2023). <i>DIN-SQL: Decomposed in-context learning of text-to-SQL with self-correction.</i> NeurIPS. <a href="https://arxiv.org/abs/2304.11015">Paper</a>.</p>
+<p class="ref">Zhong, R., Yu, T., &amp; Klein, D. (2020). <i>Semantic evaluation for text-to-SQL with distilled test suites.</i> EMNLP. <a href="https://aclanthology.org/2020.emnlp-main.29/">Paper</a>.</p>
+<p class="ref"><a href="https://github.com/HXiaoLab/sql-review-assistant">Code and deliverables</a> · <a href="https://github.com/HXiaoLab/sql-review-assistant/blob/main/experiments/DATA.md">Data and reproduction</a> · <a href="https://ollama.com/library/llama3.1:8b-instruct-q4_0">Model weights</a>.</p>
+<footer><span>SQL Review Assistant</span><span>5 / 5</span></footer></section></body></html>

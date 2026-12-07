@@ -2,7 +2,7 @@
 
 ## Obtain the public inputs
 
-This experiment uses 1,534 questions from the November 6, 2025 BIRD-SQL development annotations and the full development SQLite databases from the June 27, 2024 package. The manifest pins the annotation checksum and the byte-level checksum of each database. Extract both layers of the full database archive. The mini-development archive contains different versions of several database files. The sample identifiers and aggregate measurements are included in this repository. Download the source data from the authors. [BIRD project](https://bird-bench.github.io/) · [Versioned dataset card and CC BY-SA 4.0 license](https://huggingface.co/datasets/birdsql/bird_sql_dev_20251106/blob/3c11fb193e5439b338e23677fa0aae11e8b85db9/README.md)
+This experiment samples 4 pilot questions and 100 final questions from the 1,534-question November 6, 2025 BIRD-SQL development release. It uses the full development SQLite files from the June 27, 2024 package. The manifest pins the annotation checksum and the byte-level checksum of each database. Extract both layers of the full database archive. The mini-development archive contains different versions of several database files. The sample identifiers and aggregate measurements are included in this repository. Download the source data from the authors. [BIRD project](https://bird-bench.github.io/) · [Versioned dataset card and CC BY-SA 4.0 license](https://huggingface.co/datasets/birdsql/bird_sql_dev_20251106/blob/3c11fb193e5439b338e23677fa0aae11e8b85db9/README.md)
 
 From the repository root, run these commands with curl, unzip, and Python 3.11 or newer.
 
@@ -24,7 +24,16 @@ The pilot uses two databases, California schools and Formula 1, with two questio
 
 For each ID the model receives the SQLite table definitions, the question, and its provided BIRD evidence. One generation and at most one review supply all three policies. A review sees the first SQL, execution status and bounded result preview. Calls and tokens are charged to each policy as if it ran separately. Reference SQL becomes available to the scorer after the model calls finish.
 
-To run, start a local OpenAI-compatible chat-completions endpoint that reports token usage. The measured configuration used the Llama 3.1 8B Instruct Q4_0 GGUF (SHA-256 `8eeb52dfb3bb9aefdf9d1ef24b3bdbcfbe82238798c4b918278320b6fcef18fe`), llama.cpp build b13051, one 8,192-token slot, seed 42, greedy decoding and up to 384 output tokens. Record your model, quantization and runtime in the run label. Different versions of weights, prompt templates and inference engines can change the generated SQL.
+The benchmark runner executes on the host and sends requests directly to a local OpenAI-compatible model server. From this repository, start the project's Compose configuration with the benchmark override. It publishes the model endpoint to the host loopback address on port 11434. The first launch downloads the model.
+
+```sh
+docker compose -f compose.yaml -f compose.benchmark.yaml up --build -d
+docker compose -f compose.yaml -f compose.benchmark.yaml logs -f pull
+```
+
+When the model pull completes, exit the log viewer and run the Python commands below. An existing local model server that reports token usage can also be used by setting the URL and model variables below.
+
+The measured configuration used the Llama 3.1 8B Instruct Q4_0 GGUF (SHA-256 `8eeb52dfb3bb9aefdf9d1ef24b3bdbcfbe82238798c4b918278320b6fcef18fe`), llama.cpp build b13051, one 8,192-token slot, seed 42, greedy decoding and up to 384 output tokens. Record your model, quantization and runtime in the run label. Different versions of weights, prompt templates and inference engines can change the generated SQL.
 
 ```sh
 export SQL_MODEL_BASE_URL=http://127.0.0.1:11434/v1
