@@ -1,0 +1,59 @@
+{
+  "database": "library",
+  "policy": "always",
+  "initial_sql": "WITH loan_counts AS (\n  SELECT branch_id, COUNT(*) AS open_loans\n  FROM loans\n  WHERE returned_on IS NULL\n  GROUP BY branch_id\n)\nSELECT b.name, COALESCE(lc.open_loans, 0) AS open_loans\nFROM branches b\nLEFT JOIN loan_counts lc ON b.branch_id = lc.branch_id",
+  "initial_execution": {
+    "ok": true,
+    "columns": [
+      "name",
+      "open_loans"
+    ],
+    "rows": [
+      [
+        "Riverside",
+        2
+      ],
+      [
+        "Harbor",
+        1
+      ],
+      [
+        "Park",
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "sql": "SELECT b.name, COALESCE(lc.open_loans, 0) AS open_loans\nFROM branches b\nLEFT JOIN (\n  SELECT branch_id, COUNT(*) AS open_loans\n  FROM loans\n  WHERE returned_on IS NULL\n  GROUP BY branch_id\n) lc ON b.branch_id = lc.branch_id",
+  "execution": {
+    "ok": true,
+    "columns": [
+      "name",
+      "open_loans"
+    ],
+    "rows": [
+      [
+        "Riverside",
+        2
+      ],
+      [
+        "Harbor",
+        1
+      ],
+      [
+        "Park",
+        0
+      ]
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "reviewed": true,
+  "changed": true,
+  "calls": 2,
+  "model": "llama3.1:8b",
+  "prompt_tokens": 530,
+  "completion_tokens": 142,
+  "elapsed_ms": 14164
+}

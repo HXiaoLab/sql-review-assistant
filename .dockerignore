@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!demo
+!demo/**
+!sql_assistant
+!sql_assistant/**
+**/__pycache__

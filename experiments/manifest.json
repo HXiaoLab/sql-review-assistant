@@ -1,0 +1,438 @@
+{
+  "source": "BIRD-SQL development, 2025-11-06 annotations",
+  "annotations_sha256": "ffd8018378ddb1a8794753e0a31cfc81862ff7318a5184c22f3dc4ce03a03feb",
+  "database_sha256": {
+    "california_schools": "986817d793479801ed55133e55aa27e335422c0cd3866b54a3d6317b7c5f09c1",
+    "card_games": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+    "codebase_community": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+    "debit_card_specializing": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+    "european_football_2": "e4d361dbeec6591a4b315877c0c481da05c8ff5a3d389b34d6e17b6f15bee4e0",
+    "financial": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+    "formula_1": "17185981cd747f6cdc374cb02a6096db3130e6ec2ddc582fe1686a28fb4c4c8a",
+    "student_club": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+    "superhero": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+    "thrombosis_prediction": "e7e16d74b4731b4b8d33fdbe8c29cd5622620788ce8d1f335631f65fc7cf1db9",
+    "toxicology": "f5fa7f21af1ad878ff8fef1b0582b8cb2d7ed63dbac65ff16d2ba05667650c5b"
+  },
+  "seed": "budgeted-review-course-v1",
+  "pilot": [
+    {
+      "db_id": "california_schools",
+      "question_id": 34
+    },
+    {
+      "db_id": "formula_1",
+      "question_id": 885
+    },
+    {
+      "db_id": "california_schools",
+      "question_id": 50
+    },
+    {
+      "db_id": "formula_1",
+      "question_id": 1000
+    }
+  ],
+  "final": [
+    {
+      "db_id": "european_football_2",
+      "question_id": 1047
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 318
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 370
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1523
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1261
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1394
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 730
+    },
+    {
+      "db_id": "financial",
+      "question_id": 116
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 606
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1147
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 338
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 406
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1486
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1221
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1415
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 833
+    },
+    {
+      "db_id": "financial",
+      "question_id": 98
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 684
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1048
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 285
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 464
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1502
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1214
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1346
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 721
+    },
+    {
+      "db_id": "financial",
+      "question_id": 168
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 592
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1115
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 250
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 488
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1500
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1194
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1372
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 744
+    },
+    {
+      "db_id": "financial",
+      "question_id": 137
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 705
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1104
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 287
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 404
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1492
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1232
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1323
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 746
+    },
+    {
+      "db_id": "financial",
+      "question_id": 158
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 706
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1059
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 227
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 465
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1503
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1152
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1397
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 743
+    },
+    {
+      "db_id": "financial",
+      "question_id": 187
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 627
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1128
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 307
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 468
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1488
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1311
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1444
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 788
+    },
+    {
+      "db_id": "financial",
+      "question_id": 92
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 556
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1097
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 277
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 390
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1476
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1170
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1359
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 740
+    },
+    {
+      "db_id": "financial",
+      "question_id": 164
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 631
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1107
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 327
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 507
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1520
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1225
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1390
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 756
+    },
+    {
+      "db_id": "financial",
+      "question_id": 183
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 693
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1140
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 280
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 526
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1524
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1271
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1347
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 755
+    },
+    {
+      "db_id": "financial",
+      "question_id": 111
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 541
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1117
+    },
+    {
+      "db_id": "toxicology",
+      "question_id": 206
+    },
+    {
+      "db_id": "card_games",
+      "question_id": 514
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "question_id": 1485
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "question_id": 1283
+    },
+    {
+      "db_id": "student_club",
+      "question_id": 1317
+    },
+    {
+      "db_id": "superhero",
+      "question_id": 836
+    },
+    {
+      "db_id": "financial",
+      "question_id": 94
+    },
+    {
+      "db_id": "codebase_community",
+      "question_id": 636
+    },
+    {
+      "db_id": "european_football_2",
+      "question_id": 1026
+    }
+  ]
+}

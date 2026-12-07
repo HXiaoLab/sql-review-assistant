@@ -1,0 +1,33 @@
+services:
+  model:
+    image: ollama/ollama:0.13.2
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "8192"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  pull:
+    image: ollama/ollama:0.13.2
+    depends_on:
+      model:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://model:11434
+    command: ["pull", "llama3.1:8b-instruct-q4_0"]
+  api:
+    build: .
+    depends_on:
+      pull:
+        condition: service_completed_successfully
+    environment:
+      SQL_MODEL_BASE_URL: http://model:11434/v1
+      SQL_MODEL_NAME: llama3.1:8b-instruct-q4_0
+    ports:
+      - "127.0.0.1:8000:8000"
+volumes:
+  models:

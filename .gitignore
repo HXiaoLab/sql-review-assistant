@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.local/
+.env
+.env.*
+!.env.example
+.DS_Store
+data/raw/
+*.sqlite
+*.db
+*.gguf
+.runtime/
+*.part
